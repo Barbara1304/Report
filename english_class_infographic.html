@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa Rotina de Aula de Inglês</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #012b51 100% , #edecf2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #a2a9b1;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #b41826 100%, #5b6773 0%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="30" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="70" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="80" r="2.5" fill="rgba(255,255,255,0.1)"/></svg>');
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .intro-box {
+            background: white;
+            border: 2px solid #ffc107;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px;
+            text-align: center;
+        }
+        
+        .intro-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .intro-box p {
+            color: #856404;
+            line-height: 1.6;
+        }
+        
+        .step {
+            margin: 30px 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-header {
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .step1 .step-header { background: linear-gradient(135deg, #b41826, #7a2fc0); }
+        .step2 .step-header { background: linear-gradient(135deg, #ffc702, #ffc702); }
+        .step3 .step-header { background: linear-gradient(135deg, #b41826, #5b6773); }
+        .step4 .step-header { background: linear-gradient(135deg, #ebc12b, #ffc702); }
+        .step5 .step-header { background: lineargradient(200deg, #b41826, #b41826); }
+        
+        .step-number {
+            background: rgba(126, 19, 19, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .step-title {
+            font-size: 1.4em;
+        }
+        
+        .step-time {
+            margin-left: auto;
+            background: rgba(148, 28, 28, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .step-content {
+            padding: 25px;
+            background: white;
+        }
+        
+        .step-description {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .objective {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .objective-title {
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+        
+        .objective-text {
+            color: #495057;
+            line-height: 1.5;
+        }
+        
+        .learning-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .learning-point {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        
+        .noise-explanation {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 20px;
+            text-align: center;
+        }
+        
+        .noise-explanation h3 {
+            color: #d63031;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .noise-explanation p {
+            color: #2d3436;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+        
+        .footer {
+            background: #b41826;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .footer h3 {
+            margin-bottom: 10px;
+            color: #74b9ff;
+        }
+        
+        @media (max-width: 768px) {
+            .step-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .step-time {
+                margin-left: 0;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Nossa Rotina de Aula de Inglês</h1>
+            <p>Compreenda como cada momento da aula contribui para o aprendizado do seu filho</p>
+        </div>
+        
+        <div class="intro-box">
+            <h3>🎯 Cada Som tem um Propósito!</h3>
+            <p><strong>Queridos Pais:</strong>Queridos pais, segue abaixo o passo a passo de como funcionam as aulas de inglês de seus filhos. Cada atividade tem um objetivo específico no desenvolvimento do inglês.</p>
+        </div>
+        
+        <div class="step step1">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div class="step-title">🎵 WARM UP</div>
+                <div class="step-time">5 minutos</div>
+            </div>
+            <div class="step-content">
+                <div class="step-description">
+                    <strong>O que fazemos:</strong> Música em inglês ou jogos introdutórios
+                </div>
+                <div class="objective">
+                    <div class="objective-title">🎯 OBJETIVO PEDAGÓGICO:</div>
+                    <div class="objective-text">Captar a atenção e preparar o cérebro para o inglês através de um "quebra-gelo". A música ativa a memória auditiva e cria conexões neurais.</div>
+                </div>
+                <div class="learning-points">
+                    <div class="learning-point">Concentração</div>
+                    <div class="learning-point">Pronúncia</div>
+                    <div class="learning-point">Ritmo da língua</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step step2">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div class="step-title">📋 APRESENTAÇÃO DO VOCABULÁRIO</div>
+                <div class="step-time">10 minutos</div>
+            </div>
+            <div class="step-content">
+                <div class="step-description">
+                    <strong>O que fazemos:</strong> Uso de apoio visual, quadro e flashcards
+                </div>
+                <div class="objective">
+                    <div class="objective-title">🎯 OBJETIVO PEDAGÓGICO:</div>
+                    <div class="objective-text">Apresentar palavras novas associando imagem, som e significado. O cérebro aprende melhor quando múltiplos sentidos são ativados simultaneamente.</div>
+                </div>
+                <div class="learning-points">
+                    <div class="learning-point">Vocabulário</div>
+                    <div class="learning-point">Pronúncia correta</div>
+                    <div class="learning-point">Memória visual</div>
+                    <div class="learning-point">Significado</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step step3">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <div class="step-title">🎮 ESTRUTURAÇÃO DO VOCABULÁRIO</div>
+                <div class="step-time">15 minutos</div>
+            </div>
+            <div class="step-content">
+                <div class="step-description">
+                    <strong>O que fazemos:</strong> Memory game, hangman, basketball com papel - <em>AQUI ESTÁ O "BARULHO"!</em>
+                </div>
+                <div class="objective">
+                    <div class="objective-title">🎯 OBJETIVO PEDAGÓGICO:</div>
+                    <div class="objective-text">Através do lúdico, o aluno experimenta usar o vocabulário em frases estruturadas. O movimento e a empolgação liberam dopamina, facilitando a fixação do conteúdo na memória de longo prazo.</div>
+                </div>
+                <div class="learning-points">
+                    <div class="learning-point">Estrutura de frases</div>
+                    <div class="learning-point">Uso prático</div>
+                    <div class="learning-point">Confiança</div>
+                    <div class="learning-point">Memorização</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step step4">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <div class="step-title">✏️ PRODUÇÃO ESCRITA</div>
+                <div class="step-time">10 minutos</div>
+            </div>
+            <div class="step-content">
+                <div class="step-description">
+                    <strong>O que fazemos:</strong> Escrever as frases que foram praticadas oralmente
+                </div>
+                <div class="objective">
+                    <div class="objective-title">🎯 OBJETIVO PEDAGÓGICO:</div>
+                    <div class="objective-text">Consolidar o aprendizado transformando a fala em escrita. O aluno pratica formar frases afirmativas, negativas e interrogativas, fixando a estrutura gramatical.</div>
+                </div>
+                <div class="learning-points">
+                    <div class="learning-point">Gramática</div>
+                    <div class="learning-point">Ortografia</div>
+                    <div class="learning-point">Estruturas</div>
+                    <div class="learning-point">Organização</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step step5">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <div class="step-title">🌟 VIVÊNCIA DO CONTEÚDO</div>
+                <div class="step-time">10 minutos</div>
+            </div>
+            <div class="step-content">
+                <div class="step-description">
+                    <strong>O que fazemos:</strong> Simulações da vida real - supermercado, pagamentos, cumprimentos - <em>Um pouquinho de "BARULHO" PEDAGÓGICO!</em>
+                </div>
+                <div class="objective">
+                    <div class="objective-title">🎯 OBJETIVO PEDAGÓGICO:</div>
+                    <div class="objective-text">Aplicar todo o conteúdo aprendido em situações reais e significativas. Esta é a etapa mais importante: transformar conhecimento em competência comunicativa real!</div>
+                </div>
+                <div class="learning-points">
+                    <div class="learning-point">Fluência</div>
+                    <div class="learning-point">Confiança</div>
+                    <div class="learning-point">Aplicação prática</div>
+                    <div class="learning-point">Comunicação real</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="noise-explanation">
+            <h3>🎓 Cada "Brincadeira" É uma Estratégia de Ensino</h3>
+            <p><strong>Aprender um novo idioma requer experienciar vivências e contato direto com a prática!</strong>  A empolgação e o entusiasmo das crianças são INDICADORES DE APRENDIZADO! Esta energia positiva significa que estão:</p>
+            <br>
+            <p>✅ <strong>Engajadas</strong> no processo de aprendizagem<br>
+            ✅ <strong>Confiantes</strong> para participar e se expressar<br>
+            ✅ <strong>Aplicando</strong> o que aprenderam de forma natural<br>
+            ✅ <strong>Desenvolvendo</strong> fluência através da prática real</p>
+        </div>
+        
+        <div class="footer">
+            <h3>🚀 Resultado Final</h3>
+            <p>Cada etapa foi planejada para maximizar o aprendizado. Nossa abordagem transforma conhecimento em competência comunicativa real através de aprendizagem ativa e significativa!</p>
+        </div>
+    </div>
+</body>
+</html>
